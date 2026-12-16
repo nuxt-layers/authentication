@@ -1,6 +1,6 @@
 import { defineEventHandler } from 'h3'
 import { generateRegistrationOptions } from '@simplewebauthn/server'
-import { enrolmentGuard, enrolmentOptionsBody, engineRelyingParty, readEnrolmentBody } from '../../../internal/break-glass-enrolment'
+import { ENGINE_PASSKEY_ALGORITHMS, enrolmentGuard, enrolmentOptionsBody, engineRelyingParty, readEnrolmentBody } from '../../../internal/break-glass-enrolment'
 import { currentTime } from '../../../internal/clock'
 import { useAuthenticationRuntime } from '../../../internal/nitro'
 
@@ -33,6 +33,7 @@ export default defineEventHandler(async (event) => {
     userName: user.email,
     userDisplayName: user.email,
     attestationType: 'none',
+    supportedAlgorithmIDs: ENGINE_PASSKEY_ALGORITHMS,
     excludeCredentials: passkeys.map(passkey => ({
       id: passkey.credentialID,
       transports: passkey.transports ? passkey.transports.split(',') as never : undefined,

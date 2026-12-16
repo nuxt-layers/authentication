@@ -1,6 +1,6 @@
 import { defineEventHandler } from 'h3'
 import { verifyRegistrationResponse } from '@simplewebauthn/server'
-import { enrolmentBody, enrolmentGuard, engineRelyingParty, readEnrolmentBody } from '../../../internal/break-glass-enrolment'
+import { ENGINE_PASSKEY_ALGORITHMS, enrolmentBody, enrolmentGuard, engineRelyingParty, readEnrolmentBody } from '../../../internal/break-glass-enrolment'
 import { currentTime } from '../../../internal/clock'
 import { registrationUserVerified } from '../../../internal/mfa'
 import { useAuthenticationRuntime } from '../../../internal/nitro'
@@ -39,6 +39,7 @@ export default defineEventHandler(async (event) => {
       expectedOrigin: origin,
       expectedRPID: rpID,
       requireUserVerification: true,
+      supportedAlgorithmIDs: ENGINE_PASSKEY_ALGORITHMS,
     })
   }
   catch {

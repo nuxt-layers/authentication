@@ -12,6 +12,7 @@ All notable changes to `@nuxt-layers/authentication`, newest first. Release vers
 - Development toolchain synchronised with the Development Tools catalogue: Node.js 26.14.0, pnpm 12.25.1, Nuxt 4.7.1 with Vue 3.5.47 and Vue Router 5.6.1, TypeScript 6.0.3, vue-tsc 3.3.14, Playwright 1.66.0 and Node.js 26 type declarations. `@nuxt/kit` follows Nuxt to `^4.7.1`. Hosts still need Node.js 22 or later.
 - `CONTRIBUTING.md`, `.gitignore`, `.npmrc`, `.editorconfig` and `.gitattributes` provisioned from the shared Development Tools resources, with repository-specific additions kept.
 - `README.md` and `RESOURCES.md` rewritten against the current governing architecture.
+- Break-glass passkey enrolment offers and accepts only EdDSA, ES256 and RS256, the algorithms the engine's passkey sign-in verifies. On Node.js 26 the layer's newer WebAuthn library otherwise offered ML-DSA-44 first, and an emergency passkey registered with it could not sign in.
 
 ### Earlier unreleased changes
 
