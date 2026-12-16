@@ -9,7 +9,7 @@ All notable changes to `@nuxt-layers/authentication`, newest first. Release vers
 - `CONTRACT.md` now specifies contract version 2, the approved target, and marks every item Implemented, Changes or Planned. The implementation still provides version 1; nothing marked Changes or Planned is available yet.
 - Version 2 will break version 1 in the composition entry point (`composeAuthentication`), port shapes (Identity required, clock with time assurance, mail receipts, access decisions), several policy bounds, service and remembered-device assurance, principal kinds admitted by default, email verification by `POST` and the event envelope with an outbox relay.
 - Added `AGENTS.md` (with `CLAUDE.md` importing it), `infrastructure-requirements.json` and `toolchain.json`.
-- Development toolchain synchronised with the Development Tools catalogue: Node.js 26.14.0, pnpm 12.25.1, Nuxt 4.7.1 with Vue 3.5.47 and Vue Router 5.6.1, TypeScript 6.0.3, vue-tsc 3.3.14, Playwright 1.65.2 and Node.js 26 type declarations. `@nuxt/kit` follows Nuxt to `^4.7.1`. Hosts still need Node.js 22 or later.
+- Development toolchain synchronised with the Development Tools catalogue: Node.js 26.14.0, pnpm 12.25.1, Nuxt 4.7.1 with Vue 3.5.47 and Vue Router 5.6.1, TypeScript 6.0.3, vue-tsc 3.3.14, Playwright 1.66.0 and Node.js 26 type declarations. `@nuxt/kit` follows Nuxt to `^4.7.1`. Hosts still need Node.js 22 or later.
 - `CONTRIBUTING.md`, `.gitignore`, `.npmrc`, `.editorconfig` and `.gitattributes` provisioned from the shared Development Tools resources, with repository-specific additions kept.
 - `README.md` and `RESOURCES.md` rewritten against the current governing architecture.
 

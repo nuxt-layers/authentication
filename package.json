@@ -57,7 +57,7 @@
     "@axe-core/playwright": "^4.13.0",
     "@nuxt/test-utils": "^4.3.3",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#master",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "26.6.11",
     "@types/pg": "^8.23.1",

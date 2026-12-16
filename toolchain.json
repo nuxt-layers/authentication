@@ -12,16 +12,16 @@
     "@types/node": "26.6.11",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14",
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.66.0"
   },
   "frameworkManaged": {
     "nitropack": "2.14.0",
-    "vite": "8.4.1"
+    "vite": "8.4.4"
   },
   "profile": "nuxt-layer-development",
   "source": {
     "repository": "nuxt-layers-test/development-tools",
-    "revision": "421daff0a43eb8daf88aa03e027f66369cb6207f8373f385aea80627993029f5",
+    "revision": "34135626238724257e01acf579f4a01dd6639e3490e7e14054b5b5c38afa4a4f",
     "path": "toolchain-catalogue.json"
   }
 }

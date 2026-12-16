@@ -63,12 +63,12 @@ All rows are **verified** and **normative** at `0bb501aa46f4be5906d822f1560069c3
 
 ## Development Tools (`nuxt-layers-test/development-tools`)
 
-**Verified**, **normative** for tooling at `421daff0a43eb8daf88aa03e027f66369cb6207f8373f385aea80627993029f5`.
+**Verified**, **normative** for tooling at `34135626238724257e01acf579f4a01dd6639e3490e7e14054b5b5c38afa4a4f`.
 
 | Entry | Document | Relied on for |
 |---|---|---|
-| Toolchain catalogue | [toolchain-catalogue.json](https://github.com/nuxt-layers-test/development-tools/blob/421daff0a43eb8daf88aa03e027f66369cb6207f8373f385aea80627993029f5/toolchain-catalogue.json) | Source of `toolchain.json`, `.node-version` and `packageManager` |
-| Shared repository resources | [docs/README.md](https://github.com/nuxt-layers-test/development-tools/blob/421daff0a43eb8daf88aa03e027f66369cb6207f8373f385aea80627993029f5/docs/README.md) | Source of `CONTRIBUTING.md`, `.gitignore`, `.npmrc`, `.editorconfig`, `.gitattributes` and the common part of `AGENTS.md` |
+| Toolchain catalogue | [toolchain-catalogue.json](https://github.com/nuxt-layers-test/development-tools/blob/34135626238724257e01acf579f4a01dd6639e3490e7e14054b5b5c38afa4a4f/toolchain-catalogue.json) | Source of `toolchain.json`, `.node-version` and `packageManager` |
+| Shared repository resources | [docs/README.md](https://github.com/nuxt-layers-test/development-tools/blob/34135626238724257e01acf579f4a01dd6639e3490e7e14054b5b5c38afa4a4f/docs/README.md) | Source of `CONTRIBUTING.md`, `.gitignore`, `.npmrc`, `.editorconfig`, `.gitattributes` and the common part of `AGENTS.md` |
 
 ## Theme Manager (`nuxt-layers/theme-manager`)
 

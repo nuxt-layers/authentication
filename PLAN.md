@@ -28,7 +28,6 @@ External documents are named by their entry in [RESOURCES.md](RESOURCES.md).
 ## Open items
 
 - Cross-artefact reconciliation (`CONTRACT.md` §15): agree the identity port with Identity, time assurance with Clock, the error body with Error Normalisation, cryptographic profiles with Cryptographic, mail receipts with Mailer, policy snapshots with Configuration, guest eligibility with Attendance, provider connections with Integrations and the reservation order with IAM Integration, once each publishes its contract.
-- The lockfile resolves Vite 8.4.4 while the Development Tools catalogue expects 8.4.1; refresh the catalogue or record the exception before `toolchain verify --installed` is required.
 - A manual screen-reader audit of the default pages.
 
 ## Testing by phase
