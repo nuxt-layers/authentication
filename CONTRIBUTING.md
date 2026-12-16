@@ -1,38 +1,17 @@
 # Contributing
 
-Thank you for helping. This layer handles authentication, so changes are
-reviewed with security first. Read [CLAUDE.md](CLAUDE.md) for the project rules
-and [docs/threat-model.md](docs/threat-model.md) before changing server code.
+Follow the Nuxt Layers development protocol, the architecture document hierarchy and the applicable accepted decisions and standards, identified in [RESOURCES.md](RESOURCES.md). Retrieve the current accepted architecture revision before work.
 
-## Workflow
+The owning repository's public contract and approved conceptual design establish its scope. Apply the governing acceptance gates, protected-branch pull request process and owner-authorised verification and release requirements. Do not claim acceptance from incomplete evidence. AI contributions follow the same requirements as human contributions; tests and builds are executed by CI or the owner under the governing protocol.
 
-1. Fork the repository and branch from `master`.
-2. Make a focused change with tests. Run `pnpm check`; run the database and
-   end-to-end suites if you touched server code or pages (see the README).
-3. Open a pull request. A maintainer approves CI for first-time contributors;
-   every pull request needs a code owner's review and a green Quality check
-   before it is merged.
+Report security issues privately through the applicable repository security reporting process. Never commit secrets or private data.
 
-Commits to `master` must be signed. Sign yours with
-SSH or GPG (GitHub's commit signature verification), or a maintainer will squash-merge (GitHub signs the merge commit).
+## Repository-specific requirements
 
-## Theme Manager
+This repository handles authentication, so these additions apply:
 
-The playground and the end-to-end suite compose
-Theme Manager, following its
-latest `master` as a devDependency. The default pages follow its
-*Semantic Presentation Guide* ([RESOURCES.md](RESOURCES.md)):
-choose tokens by meaning, pair Fill, Pen and Edge of the same role and state,
-and never patch its private `--ui-*` variables.
-
-## Dependencies
-
-Add a dependency only when necessary, and say why in the pull request. New
-dependencies must be maintained, MIT-compatible and free of install scripts
-(pnpm runs install scripts only for packages listed under `allowBuilds` in
-`pnpm-workspace.yaml`).
-Always commit `pnpm-lock.yaml`.
-
-## Security issues
-
-Never in public issues or pull requests: see [SECURITY.md](SECURITY.md).
+- **Read first:** [AGENTS.md](AGENTS.md) for the local rules and [docs/threat-model.md](docs/threat-model.md) before changing server code. Security review takes precedence in every pull request.
+- **Contract:** a change to public behaviour updates [CONTRACT.md](CONTRACT.md), and where affected [docs/contracts.md](docs/contracts.md), the threat model, [STORAGE-REGISTER.md](STORAGE-REGISTER.md) and [PLAN.md](PLAN.md), in the same pull request.
+- **Signed commits:** commits to `master` must be signed, or a maintainer squash-merges.
+- **Dependencies:** add one only when necessary and say why. It must be maintained, MIT-compatible and free of install scripts unless approved under `allowBuilds` in `pnpm-workspace.yaml`. Commit `pnpm-lock.yaml`.
+- **Security issues:** see [SECURITY.md](SECURITY.md); never in public issues or pull requests.

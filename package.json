@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@better-auth/passkey": "^1.7.12",
-    "@nuxt/kit": "^4.6.2",
+    "@nuxt/kit": "^4.7.1",
     "@simplewebauthn/browser": "^14.0.0",
     "@simplewebauthn/server": "^14.0.3",
     "better-auth": "^1.7.12",
@@ -57,19 +57,21 @@
     "@axe-core/playwright": "^4.13.0",
     "@nuxt/test-utils": "^4.3.3",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#master",
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^24.13.6",
+    "@types/node": "26.6.11",
     "@types/pg": "^8.23.1",
-    "nuxt": "^4.6.2",
+    "nuxt": "4.7.1",
     "oauth2-mock-server": "^9.2.0",
     "pg": "^8.23.1",
     "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3",
+    "typescript": "6.0.3",
     "vitest": "^5.0.3",
-    "vue-tsc": "^3.3.11"
+    "vue-tsc": "3.3.14",
+    "vue": "3.5.47",
+    "vue-router": "5.6.1"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": ">=22"
   }

@@ -14,8 +14,8 @@ import { clientKey } from './throttle'
  * `freshSessionMiddleware`; dropping that is a global switch that would also
  * loosen the session-bound registration, and would bind the user to whatever
  * session cookie the request carries). So these endpoints run the WebAuthn
- * ceremony with `@simplewebauthn/server`, the engine's own WebAuthn library,
- * using exactly the relying party the engine is configured with, and store
+ * ceremony with `@simplewebauthn/server`, the WebAuthn library the engine also
+ * uses, with exactly the relying party and key algorithms the engine accepts, and store
  * the credential through the engine's adapter in its passkey table, where its
  * passkey sign-in finds it.
  */
@@ -30,6 +30,15 @@ const webAuthnResponse = z.object({
 
 export const enrolmentOptionsBody = z.object({ token }).strict()
 export const enrolmentBody = z.object({ token, response: webAuthnResponse, name: z.string().trim().min(1).max(64).optional() }).strict()
+
+/**
+ * COSE algorithms the engine's passkey sign-in can verify: EdDSA, ES256 and
+ * RS256. The layer's `@simplewebauthn/server` is a newer major than the
+ * engine's; left to its defaults it offers ML-DSA-44 first wherever the
+ * runtime supports it (Node.js 26), and a passkey registered with that key
+ * could never sign in. Pass this list to both ceremony calls.
+ */
+export const ENGINE_PASSKEY_ALGORITHMS = [-8, -7, -257]
 
 /** The engine's relying party: the passkey plugin's own configuration. */
 export function engineRelyingParty(runtime: AuthenticationRuntime): { rpID: string, rpName: string, origin: string } {

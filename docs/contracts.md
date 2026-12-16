@@ -1,7 +1,6 @@
-# Authentication Public Contract
+# Authentication Implementation Specification (contract version 1)
 
-**Contract:** `Authentication`, version `1`
-**Status:** In development on `master` (ADR-0008). Breaking changes are documented explicitly.
+> **Summary:** the maintainers' detailed specification of what `master` implements today, contract version 1. [CONTRACT.md](../CONTRACT.md) is the authoritative public contract and defines the version 2 target; where they differ, `CONTRACT.md` governs and this document records the current implementation.
 
 ## 1. Purpose
 
