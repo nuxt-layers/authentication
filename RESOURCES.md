@@ -1,63 +1,94 @@
 # Resources
 
-> **In short:** every external document this layer relies on, one row each, with the revision it was checked at. Other documents name a row here instead of linking out ([ADR-0010](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0010-documentation-style.md)). Software dependencies follow `master` (ADR-0008) and are not listed.
+> **Summary:** every external document this repository relies on, one row each, at the revision it was checked. Other documents name a row here instead of linking out (ADR-0010). Software dependencies follow ADR-0008 and are not listed.
 
-**Checked** says how each row's revision was established:
+**Status** of each row: **Verified** means read at the stated revision for this file; **Unverified** means relied on but not yet reviewed at an immutable revision. **Normative** rows bind this repository; **informative** rows explain or guide.
 
-- **Verified:** read at that revision for this file.
-- **Carried over:** the pin earlier documents already used, not re-verified here.
+## Governing architecture (`nuxt-layers/architecture`)
 
-## Architecture (`nuxt-layers/architecture-rules`)
+All rows are **verified** and **normative** at `d479567905fcba39449dbda5a8ab5ae9b59816f2`.
 
-All rows are verified at `11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74`.
-
-| Reference | Document | Relied on for |
+| Entry | Document | Relied on for |
 |---|---|---|
-| ADR-0002 | [Composition-supplied persistence and capability-owned schemas](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0002-composition-supplied-persistence-and-capability-owned-schemas.md) | The host's pool, the layer's own schema and migrations |
-| ADR-0005 | [IAM suite](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0005-iam-suite.md) | What belongs to Authentication, Identity, Profile and Authorisation |
-| ADR-0006 | [Polyglot persistence and data-store security](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0006-polyglot-persistence-and-data-store-security.md) | Sign-in identifiers belong to Authentication (§6) |
-| ADR-0007 | [Break-glass emergency access](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0007-break-glass-emergency-access.md) | Break-glass accounts |
-| ADR-0008 | [Independent layer delivery](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0008-independent-layer-delivery.md) | Following `master`; releases suspended |
-| ADR-0009 | [Headless capability layers](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0009-headless-capability-layers.md) | The optional presentation part and the headless surface |
-| ADR-0010 | [Documentation style](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0010-documentation-style.md) | These root files and how documents are written |
-| ADR-0012 | [Trivial composition](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0012-trivial-composition.md) | `CONTRACT.md`, the composition budget and the shared shapes |
-| ADR-0013 | [Development toolchain baseline](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/decisions/ADR-0013-development-toolchain-baseline.md) | Node.js 26 and pnpm 12 for development and CI |
-| Architecture | [Architecture](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/architecture.md) | The capability model; the principal carries no tenant, group or role |
-| Layer standard | [Layer standard](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/layer-standard.md) | Repository layout, manifest and how hosts consume a layer |
-| Security | [Security](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/security.md) | The assurance baseline; recording a loosened default and its risk treatment (§12) |
-| Privacy | [Privacy](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/docs/privacy.md) | Third-party integrations (§4) and the storage register (§5) |
-| Contributing | [Contributing](https://github.com/nuxt-layers/architecture-rules/blob/11ab2da169fcccf3f2a68af2bb3ff5c95d70ce74/CONTRIBUTING.md) | The AI-driven development method |
-| Organisation | [`nuxt-layers`](https://github.com/nuxt-layers) | Where the other capabilities live |
+| Architecture instructions | [AGENTS.md](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/AGENTS.md) | Machine-assisted work (`AGENTS.md`) |
+| Development protocol | [CONTRIBUTING.md](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/CONTRIBUTING.md) | Acceptance gates G1–G4 and verification handover |
+| Document hierarchy | [README.md](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/README.md#which-document-wins) | Which document wins |
+| Authentication design | [Authentication conceptual design](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/capabilities/authentication/capability-record.md) | The approved responsibilities, interfaces and acceptance behind `CONTRACT.md` |
+| Authentication descriptor | [artefact.json](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/capabilities/authentication/artefact.json) | Discovery interface identifiers and conceptual dependencies |
+| IAM Integration design | [IAM Integration conceptual design](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/compositions/iam-integration/compositions-record.md) | Directed authority model, reservation order and caller resolution |
+| Identity design | [Identity conceptual design](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/capabilities/identity/capability-record.md) | Standing, reservations and service custody consumed through the identity port |
+| Attendance design | [Attendance conceptual design](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/capabilities/attendance/capability-record.md) | Guest eligibility (ATT-09/10) |
+| Artefact definition | [Artefact definition](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/artefact-definition.md) | Conceptual and implemented descriptors |
+| Infrastructure record | [Infrastructure specification](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/infrastructure/infrastructure/infrastructure-record.md) | Acceptance gates DB-01, UTC-01, ML-01, SEC-02, APP-01–04 |
+| Requirements schema | [infrastructure-requirements.schema.json](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/schemas/infrastructure-requirements.schema.json) | `infrastructure-requirements.json` |
+| Schema guidance | [schemas/README.md](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/schemas/README.md) | Declaration applicability and validation |
+| ADR-0002 | [Composition-supplied persistence and capability-owned schemas](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0002-composition-supplied-persistence-and-capability-owned-schemas.md) | The host's pool, the owned `authentication` schema and migrations |
+| ADR-0005 | [IAM suite](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0005-iam-suite.md) | Ownership split between Authentication, Identity, Authorisation and Profile |
+| ADR-0006 | [Polyglot persistence and data-store security](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0006-polyglot-persistence-and-data-store-security.md) | Sign-in identifiers belong to Authentication; data-store controls |
+| ADR-0007 | [Break-glass emergency access](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0007-break-glass-emergency-access.md) | Passkey-only emergency accounts |
+| ADR-0008 | [Independent layer delivery](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0008-independent-layer-delivery.md) | Following `master`; releases suspended; compatibility |
+| ADR-0009 | [Headless capability layers](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0009-headless-capability-layers.md) | Optional presentation and the headless surface |
+| ADR-0010 | [Documentation style](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0010-documentation-style.md) | Root documents and where facts live |
+| ADR-0011 | [Content, rich text, help and internationalisation](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0011-content-rich-text-help-and-internationalisation.md) | `help/` and `i18n/` resources |
+| ADR-0012 | [Trivial composition](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0012-trivial-composition.md) | One composition call, 50-line budget, shared port shapes, DEP-01–08, `CONTRACT.md` structure |
+| ADR-0013 | [Development toolchain baseline](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0013-development-toolchain-baseline.md) | `toolchain.json` and the Development Tools catalogue |
+| ADR-0016 | [Controlled layer specialisation and composition](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0016-controlled-layer-specialisation-and-composition.md) | No `extends` edges to other capabilities |
+| ADR-0017 | [Tenant hierarchy and accountable digital control](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0017-tenant-hierarchy-and-accountable-digital-control.md) | No tenant inheritance of credentials |
+| ADR-0018 | [Policy governance and commercial entitlements](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0018-policy-governance-and-commercial-entitlements.md) | Policy revisions and procedural evidence |
+| ADR-0019 | [Framework-independent software architecture](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0019-framework-independent-software-architecture.md) | The planned `./core` entry point |
+| ADR-0020 | [Cryptographic agility and long-term security](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0020-cryptographic-agility-and-long-term-security.md) | Cryptographic profiles and key rotation |
+| ADR-0021 | [Outcome-directed machine-assisted development](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0021-outcome-directed-machine-assisted-development.md) | `AGENTS.md` |
+| ADR-0022 | [Cohesive domain architecture and shared information](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/decisions/ADR-0022-cohesive-domain-architecture-and-shared-information.md) | Required dependencies stay required |
+| Architecture standard | [Architecture standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/architecture-standard.md) | Platform invariants |
+| Capability standard | [Capability standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/capability-standard.md) | Root documents, `capability.json`, native export, testing |
+| Identity and access standard | [Identity and access standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/identity-and-access-standard.md) | Assurance and permission rules |
+| Security standard | [Security standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/security-standard.md) | Security baseline and risk treatments |
+| Privacy standard | [Privacy standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/privacy-standard.md) | Third parties and the storage register |
+| Engineering standard | [Engineering standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/engineering-standard.md) | Engineering requirements |
+| Nuxt layer standard | [Nuxt layer standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/nuxt-layer-standard.md) | Nuxt-specific requirements |
+| Composition standard | [Composition standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/composition-standard.md) | Host assembly and acceptance |
+| Presentation standard | [Presentation standard](https://github.com/nuxt-layers/architecture/blob/d479567905fcba39449dbda5a8ab5ae9b59816f2/docs/standards/presentation-standard.md) | Tokens, WCAG 2.2 AA and i18n |
 
-## IAM suite (`nuxt-layers/iam-integration`)
+## Infrastructure (`nuxt-layers/infrastructure`)
 
-All rows are carried over.
+**Verified**, **normative** at `a6836cea3c0758c5b3fa8cbea5988d2f83549fa1`.
 
-| Reference | Document | Revision | Relied on for |
-|---|---|---|---|
-| IAM time | [Architecture §7](https://github.com/nuxt-layers/iam-integration/blob/e986245d746507bf7093ca203e346ab1b571e3a8/docs/architecture.md#7-time) | `e986245d746507bf7093ca203e346ab1b571e3a8` | One clock for the suite |
-| IAM provisioning | [Provisioning process](https://github.com/nuxt-layers/iam-integration/blob/38e06eb38c10d7415b93d5ab754a5a4a5b4cc910/docs/processes/provisioning.md) | `38e06eb38c10d7415b93d5ab754a5a4a5b4cc910` | The identity port's reference adapter |
-| IAM recovery | [Recovery process](https://github.com/nuxt-layers/iam-integration/blob/38e06eb38c10d7415b93d5ab754a5a4a5b4cc910/docs/processes/recovery.md) | `38e06eb38c10d7415b93d5ab754a5a4a5b4cc910` | Identity's hold after a credential recovery |
-| IAM data-subject requests | [Data-subject requests](https://github.com/nuxt-layers/iam-integration/blob/3fb6866e0b6b7abbdf599ea06df9d4b8508482f5/docs/processes/data-subject-requests.md) | `3fb6866e0b6b7abbdf599ea06df9d4b8508482f5` | `exportAuthenticationData` |
-| IAM retention | [Retention process](https://github.com/nuxt-layers/iam-integration/blob/cf0c5be70e162a7a1d426298cf4f13319667caea/docs/processes/retention.md) | `cf0c5be70e162a7a1d426298cf4f13319667caea` | Retention schedules and legal holds |
-| IAM service identities | [Service identities process](https://github.com/nuxt-layers/iam-integration/blob/69eb3df32eed2a62257e711243976cbc268c1b62/docs/processes/service-identities.md) | `69eb3df32eed2a62257e711243976cbc268c1b62` | Machine credentials and tokens |
-| IAM adapters | [Adapters: service identities](https://github.com/nuxt-layers/iam-integration/blob/69eb3df32eed2a62257e711243976cbc268c1b62/docs/adapters.md#service-identities) | `69eb3df32eed2a62257e711243976cbc268c1b62` | The service-governance port's reference adapter |
+| Entry | Document | Relied on for |
+|---|---|---|
+| Infrastructure contract | [CONTRACT.md](https://github.com/nuxt-layers/infrastructure/blob/a6836cea3c0758c5b3fa8cbea5988d2f83549fa1/CONTRACT.md) | Scoped PostgreSQL, synthetic SMTP and UTC assurance resources |
+| Infrastructure catalogue | [infrastructure.json](https://github.com/nuxt-layers/infrastructure/blob/a6836cea3c0758c5b3fa8cbea5988d2f83549fa1/infrastructure.json) | Environment discovery |
+
+## Development Tools (`nuxt-layers-test/development-tools`)
+
+**Verified**, **normative** for tooling at `421daff0a43eb8daf88aa03e027f66369cb6207f8373f385aea80627993029f5`.
+
+| Entry | Document | Relied on for |
+|---|---|---|
+| Toolchain catalogue | [toolchain-catalogue.json](https://github.com/nuxt-layers-test/development-tools/blob/421daff0a43eb8daf88aa03e027f66369cb6207f8373f385aea80627993029f5/toolchain-catalogue.json) | Source of `toolchain.json`, `.node-version` and `packageManager` |
+| Shared repository resources | [docs/README.md](https://github.com/nuxt-layers-test/development-tools/blob/421daff0a43eb8daf88aa03e027f66369cb6207f8373f385aea80627993029f5/docs/README.md) | Source of `CONTRIBUTING.md`, `.gitignore`, `.npmrc`, `.editorconfig`, `.gitattributes` and the common part of `AGENTS.md` |
 
 ## Theme Manager (`nuxt-layers/theme-manager`)
 
-| Reference | Document | Revision | Checked | Relied on for |
+| Entry | Document | Revision | Status | Relied on for |
 |---|---|---|---|---|
-| Semantic Presentation Guide | [Semantic Presentation Guide](https://github.com/nuxt-layers/theme-manager/blob/master/docs/semantic-presentation-guide.md) | `master` (never pinned) | Carried over | How the default pages choose and pair colour tokens |
+| Semantic Presentation Guide | [Semantic Presentation Guide](https://github.com/nuxt-layers/theme-manager/blob/master/docs/semantic-presentation-guide.md) | `master` | Unverified; normative for the default pages | Choosing and pairing colour tokens |
 
-## Standards
+## Standards and specifications
 
-| Reference | Document | Revision | Relied on for |
-|---|---|---|---|
-| ASVS | [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) | 5.0 | Security target: Level 2, with relevant Level 3 authentication and session requirements |
-| NIST 800-63 | [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) | 800-63-4 | Assurance levels and authenticator terminology |
-| WCAG | [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG22/) | 2.2 | Default pages at AA |
-| OAuth 2.0 | [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749) | RFC 6749 | The service token endpoint (§4.4) |
-| JWT client assertions | [RFC 7523](https://www.rfc-editor.org/rfc/rfc7523) | RFC 7523 | `private_key_jwt` |
-| JWK thumbprint | [RFC 7638](https://www.rfc-editor.org/rfc/rfc7638) | RFC 7638 | Identifying registered public keys |
-| Have I Been Pwned | [Pwned Passwords range API](https://haveibeenpwned.com/API/v3#PwnedPasswords) | v3 | The compromised-password check |
-| Semantic versioning | [Semantic Versioning](https://semver.org/) | 2.0.0 | Versioning, once releases resume (ADR-0008) |
+| Entry | Document | Revision | Status | Relied on for |
+|---|---|---|---|---|
+| ASVS | [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) | 5.0 | Normative target | Level 2 with relevant Level 3 controls |
+| NIST 800-63B | [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) | 800-63-4 | Normative for assurance terms | AAL1/AAL2, authenticators, phishing resistance |
+| NIST 800-63C | [NIST SP 800-63C-4](https://pages.nist.gov/800-63-4/sp800-63c.html) | 800-63-4 | Normative for federation assurance | Provider evidence mapping |
+| WebAuthn | [Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/) | Level 3 | Normative | Passkeys and user verification |
+| OIDC | [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | 1.0 | Normative | Federated sign-in |
+| OAuth 2.0 | [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749) | RFC 6749 | Normative | Service token endpoint and its errors |
+| OAuth security | [RFC 9700](https://www.rfc-editor.org/info/rfc9700/) | RFC 9700 | Normative | Browser OAuth flows |
+| JWT client assertions | [RFC 7523](https://www.rfc-editor.org/rfc/rfc7523) | RFC 7523 | Normative | `private_key_jwt` |
+| JWK thumbprint | [RFC 7638](https://www.rfc-editor.org/rfc/rfc7638) | RFC 7638 | Normative | Identifying registered keys |
+| TOTP | [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238) | RFC 6238 | Normative | Time-based codes |
+| Requirement keywords | [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) | RFC 2119 | Normative for `CONTRACT.md` wording | Must, should, may |
+| WCAG | [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG22/) | 2.2 | Normative | Default pages at AA |
+| BCP 47 | [Language tags](https://www.rfc-editor.org/info/bcp47) | BCP 47 | Normative | Locales |
+| Pwned Passwords | [Have I Been Pwned range API](https://haveibeenpwned.com/API/v3#PwnedPasswords) | v3 | Informative | The default compromised-password range service |
+| Semantic versioning | [Semantic Versioning](https://semver.org/) | 2.0.0 | Informative | Versioning once releases resume |

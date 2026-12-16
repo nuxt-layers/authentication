@@ -1,6 +1,6 @@
 # Plan
 
-> **In short:** phases 1–8 and the version reset are done; releases are suspended (ADR-0008), so ADR-0012 composition comes next. Each phase lands as its own pull request with tests and keeps `pnpm check` green.
+> **In short:** phases 1–8 and the version reset are done and provide contract version 1. `CONTRACT.md` now defines contract version 2; phases 11–17 implement every item it marks **Changes** or **Planned**. Releases stay suspended (ADR-0008). Each phase lands as its own pull request with tests and keeps `pnpm check` green.
 
 External documents are named by their entry in [RESOURCES.md](RESOURCES.md).
 
@@ -18,10 +18,17 @@ External documents are named by their entry in [RESOURCES.md](RESOURCES.md).
 | 8. Service identities | Authentication's part of *IAM service identities*: machine credentials, the client-credentials token endpoint, short-lived opaque bearer tokens, the optional service-governance port, notices, suspension, closure, expiry and retention | Done |
 | 9. Release 1.0 | Contract frozen for 1.x and tagged `v1.0.0` | Suspended: releases and tags are suspended until the owner approves a release lifecycle (ADR-0008); the tags are deleted |
 | 10. Version reset | Development metadata back to `0.0.0` in `package.json`, `capability.json` and `CHANGELOG.md` | Done |
-| 11. Composition (ADR-0012) | One call in one server plugin; ports in the shared shapes, including `resolveCaller(event) → { tenantId, subjectId \| null, assurance }`; `examples/minimal-host` within the 50-line budget, built and smoke-tested in CI | Next |
-
+| 11. Composition (ADR-0012) | `composeAuthentication` in one server plugin returning `tasks`, `relay` and `readiness`; version 2 port shapes (§4 of `CONTRACT.md`) with version 1 `provide*` kept for migration; Identity and clock assurance required; `examples/minimal-host` within the 50-line budget, built and smoke-tested in CI | Next |
+| 12. Assertion and policy (version 2) | Assertion fields (`installationId`, `primaryAuthenticatedAt`, `phishingResistantAt`, `revisions`, kinds), `allowKinds`, service and remembered-device assurance, policy bounds marked **Changes**, scoped policy, snapshots and `activateAuthenticationPolicy`, new error codes and error body | Planned |
+| 13. Outbox and evidence | Transactional outbox, `relay`, envelope version 1 without client addresses, new events, diagnostics, `reconcileAuthenticationEvidence`, tasks with leases and cursors | Planned |
+| 14. Sessions and identifiers | Concurrent-session limit and `resolveSessionLimit`, paged lists, `revokeAllSessions`, `POST /email/verify`, identifier change, `listAuthenticators`, admission reservations | Planned |
+| 15. Cryptographic and error libraries | Adopt the Cryptographic and Error Normalisation public contracts once published; key rotation through `previousSecrets` | Blocked on providers |
+| 16. Guest, governance and operations | Guest challenges with the Attendance eligibility port, governed recovery, provider back-channel logout, service credential rotation, restriction and CSV export, security summary, health, operation status and the additional screens | Planned; guest mode blocked on Attendance's contract |
+| 17. Resources and test doubles | `help/en-GB/`, `i18n/en-GB/`, `./core` (ADR-0019) and `./testing` | Planned |
 ## Open items
 
+- Cross-artefact reconciliation (`CONTRACT.md` §15): agree the identity port with Identity, time assurance with Clock, the error body with Error Normalisation, cryptographic profiles with Cryptographic, mail receipts with Mailer, policy snapshots with Configuration, guest eligibility with Attendance, provider connections with Integrations and the reservation order with IAM Integration, once each publishes its contract.
+- The lockfile resolves Vite 8.4.4 while the Development Tools catalogue expects 8.4.1; refresh the catalogue or record the exception before `toolchain verify --installed` is required.
 - A manual screen-reader audit of the default pages.
 
 ## Testing by phase

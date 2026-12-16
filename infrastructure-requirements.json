@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "artefact": "authentication",
+  "requirements": [
+    {
+      "id": "owned-database",
+      "kind": "database",
+      "port": "database",
+      "contract": "CONTRACT.md",
+      "compatibility": "pg-compatible pool; PostgreSQL 18; owner-scoped schema `authentication` with separate migration and runtime roles; durable logged tables; point-in-time recovery (acceptance gate DB-01)",
+      "optional": false,
+      "failureBehavior": "Refuse every authentication operation with `unavailable` and report not ready; never fall back to memory, files, Valkey or another store."
+    },
+    {
+      "id": "trusted-time",
+      "kind": "trusted-time",
+      "port": "clock",
+      "contract": "CONTRACT.md",
+      "compatibility": "UTC instants with installation-supplied assurance evidence: trusted state, observed within 60 seconds, uncertainty at most 2 seconds (acceptance gate UTC-01)",
+      "optional": false,
+      "failureBehavior": "Refuse security decisions with `time-untrusted`; never restore an expired or revoked record after a backward clock step."
+    },
+    {
+      "id": "installation-secrets",
+      "kind": "secret",
+      "port": "NUXT_AUTHENTICATION_SECRET",
+      "contract": "CONTRACT.md",
+      "compatibility": "At least 32 random bytes per key from installation secret management; bounded rotation through retired keys; never in public configuration or logs",
+      "optional": false,
+      "failureBehavior": "Refuse to start; no generated or default key."
+    },
+    {
+      "id": "https-ingress",
+      "kind": "https-ingress",
+      "port": "NUXT_AUTHENTICATION_BASE_URL",
+      "contract": "CONTRACT.md",
+      "compatibility": "HTTPS origin with a registrable domain for WebAuthn; proxy overwrites forwarded headers only when trusted (acceptance gates SEC-02, SH-01 where Site Hosting manages it)",
+      "optional": false,
+      "failureBehavior": "Refuse to start without a valid base URL; refuse mutations from other origins with `origin-rejected`."
+    },
+    {
+      "id": "mail-delivery",
+      "kind": "mail-delivery",
+      "port": "mail",
+      "contract": "CONTRACT.md",
+      "compatibility": "Host-selected Mailer public contract or conforming mail port returning a scoped receipt; synthetic transport only in development (acceptance gates ML-01, and ML-LIVE-01 before live mail). Required while email verification, password reset or guest delivery is enabled",
+      "optional": false,
+      "failureBehavior": "Keep dispatch intents pending with bounded retry; anonymous responses stay uniform; passkey sign-in and existing sessions are unaffected. Without the port, email modes refuse to start."
+    },
+    {
+      "id": "compromised-password-range-service",
+      "kind": "outbound-https",
+      "port": "password.compromisedCheck",
+      "contract": "CONTRACT.md",
+      "compatibility": "HTTPS egress to the configured k-anonymous range service; only a five-character hash prefix is sent",
+      "optional": true,
+      "failureBehavior": "Refuse password set and change with `unavailable`; sign-in is unaffected.",
+      "absenceBehavior": "Only with `password.compromisedCheck: disabled` and a documented risk treatment; otherwise password set and change are refused."
+    },
+    {
+      "id": "identity-provider-egress",
+      "kind": "outbound-https",
+      "port": "authentication.providers",
+      "contract": "CONTRACT.md",
+      "compatibility": "HTTPS egress to each enabled provider's issuer, discovery, token and key endpoints",
+      "optional": true,
+      "failureBehavior": "The affected provider's flows end with outcome `failed`; native sign-in is unaffected.",
+      "absenceBehavior": "No providers are enabled; native sign-in only."
+    }
+  ]
+}
