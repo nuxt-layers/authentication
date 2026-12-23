@@ -23,7 +23,7 @@ External documents are named by their entry in [RESOURCES.md](RESOURCES.md).
 | 13. Outbox and evidence | Transactional outbox, `relay`, envelope version 1 without client addresses, new events, diagnostics, `reconcileAuthenticationEvidence`, tasks with leases and cursors | Planned |
 | 14. Sessions and identifiers | Concurrent-session limit and `resolveSessionLimit`, paged lists, `revokeAllSessions`, `POST /email/verify`, identifier change, `listAuthenticators`, admission reservations | Planned |
 | 15. Cryptographic and error libraries | Adopt the Error Normalisation catalogue; adopt Cryptographic once it is implemented; key rotation through `previousSecrets` | Cryptographic part blocked on its implementation |
-| 16. Guest, governance and operations | Guest challenges with the Attendance eligibility port, governed recovery, provider back-channel logout, service credential rotation, restriction and CSV export, security summary, health, operation status and the additional screens | Planned; guest mode blocked on Attendance's contract |
+| 16. Guest, governance and operations | Guest challenges with source-supplied eligibility (ADR-0023), governed recovery, provider back-channel logout, service credential rotation, restriction and CSV export, security summary, health, operation status and the additional screens | Planned; guest mode needs a conforming source (Attendance) to verify against |
 | 17. Resources and test doubles | `help/en-GB/`, `i18n/en-GB/`, `./core` (ADR-0019) and `./testing` | Planned |
 ## Open items
 
@@ -33,7 +33,7 @@ External documents are named by their entry in [RESOURCES.md](RESOURCES.md).
   - Authorisation and Configuration: accept a service caller without a human assurance level.
   - Cryptographic: fix the key facility and authority inputs once it is implemented.
   - Mailer: a delivery interface for real mail that the `mail` port can be adapted to.
-  - Attendance, Integrations and IAM Integration: publish or reconcile the guest eligibility, provider connection and reservation-order interfaces.
+  - Attendance, Integrations and IAM Integration: publish or reconcile the guest delivery target, provider connection and reservation-order interfaces.
   - Privacy, Legal Compliance and Profile: decide which provides holds on people.
 - Architecture follow-up: the conceptual design writes Authentication's permission names with a dot before the action, but Authorisation's required syntax is `resource:action`.
 - A manual screen-reader audit of the default pages.

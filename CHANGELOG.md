@@ -4,6 +4,11 @@ All notable changes to `@nuxt-layers/authentication`, newest first. Release vers
 
 ## Unreleased
 
+### 2026-12-23: guest eligibility is supplied by its source (not yet implemented)
+
+- Following ADR-0023, the target contract drops the guest source port. A trusted source supplies eligibility with `issueGuestChallenge` and withdraws it with `revokeGuestGrant`, which now carry a sequence. `guestSources` is a list of trusted source names.
+- Behaviour change: Authentication judges guest use against the stored grant and no longer reads the source. Every guest source must check its own current eligibility on each guest operation.
+
 ### 2026-12-23: target contract reconciled with published provider contracts (not yet implemented)
 
 - `CONTRACT.md` is a target contract, `2.0.0-target`. One opening status table now holds what version 1 differs in or lacks, in place of the per-item markers, and sections follow the required order. Section numbers changed.
