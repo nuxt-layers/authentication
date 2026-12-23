@@ -6,7 +6,7 @@
 
 ## Governing architecture (`nuxt-layers/architecture`)
 
-All rows are **verified** and **normative** at `aa825e9a5b17674ac4bf75252f6728f826c4f0bf`.
+All rows are **verified** and **normative** at `aa825e9a5b17674ac4bf75252f6728f826c4f0bf`, except ADR-0023, which states its own revision.
 
 | Entry | Document | Relied on for |
 |---|---|---|
@@ -41,6 +41,7 @@ All rows are **verified** and **normative** at `aa825e9a5b17674ac4bf75252f6728f8
 | ADR-0020 | [Cryptographic agility and long-term security](https://github.com/nuxt-layers/architecture/blob/aa825e9a5b17674ac4bf75252f6728f826c4f0bf/docs/decisions/ADR-0020-cryptographic-agility-and-long-term-security.md) | Cryptographic profiles and key rotation |
 | ADR-0021 | [Outcome-directed machine-assisted development](https://github.com/nuxt-layers/architecture/blob/aa825e9a5b17674ac4bf75252f6728f826c4f0bf/docs/decisions/ADR-0021-outcome-directed-machine-assisted-development.md) | `AGENTS.md` |
 | ADR-0022 | [Cohesive domain architecture and shared information](https://github.com/nuxt-layers/architecture/blob/aa825e9a5b17674ac4bf75252f6728f826c4f0bf/docs/decisions/ADR-0022-cohesive-domain-architecture-and-shared-information.md) | Required dependencies stay required |
+| ADR-0023 | [Guest eligibility supplied by its source](https://github.com/nuxt-layers/architecture/blob/49064539232439594975a2876fffb38c13361522/docs/decisions/ADR-0023-guest-eligibility-supplied-by-its-source.md) | Guest operations (§3.8, §4.10). Accepted at `49064539232439594975a2876fffb38c13361522`; it supersedes the guest passages of the design and descriptor rows above |
 | Architecture standard | [Architecture standard](https://github.com/nuxt-layers/architecture/blob/aa825e9a5b17674ac4bf75252f6728f826c4f0bf/docs/standards/architecture-standard.md) | Platform invariants |
 | Capability standard | [Capability standard](https://github.com/nuxt-layers/architecture/blob/aa825e9a5b17674ac4bf75252f6728f826c4f0bf/docs/standards/capability-standard.md) | Root documents, `capability.json`, native export, testing |
 | Identity and access standard | [Identity and access standard](https://github.com/nuxt-layers/architecture/blob/aa825e9a5b17674ac4bf75252f6728f826c4f0bf/docs/standards/identity-and-access-standard.md) | Assurance and permission rules |
