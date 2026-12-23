@@ -340,7 +340,7 @@ interface AuthenticationGuestEligibility {
 }
 ```
 
-Read at issue, at redemption and on every protected guest resolution. `null`, `withdrawn`, `expired`, a changed `sourceRevision` scope, a throw or a timeout ends the guest session and refuses use. The guest source has no published contract yet (§11); this is the shape Authentication requires.
+Read at issue, at redemption and on every protected guest resolution. `null`, `withdrawn`, `expired`, a changed `sourceRevision` scope, a throw or a timeout ends the guest session and refuses use. Attendance now publishes a target guest-source contract with this shape (§11). It is not evidence of implemented interoperability. Other domain sources may register only an independently authorised compatible eligibility port, with the exact source-owned resource, permitted operation references, purpose, expiry and withdrawal. An Attendance claim is not a Booking grant. A Booking session is eligible only when the registered source can independently prove Booking-specific authority; no inference from a contact address, unnamed party, reservation intent or another resource. Authentication neither derives eligibility nor grants domain permissions.
 
 ## 4. Client and server functions
 
@@ -912,7 +912,7 @@ Provider contracts were reconciled at the revisions recorded in [RESOURCES.md](R
 | Error Normalisation | consumed: `normaliseError` (§4.16) | Source catalogue: Authentication | Required | Generic safe error | Agreed with Error Normalisation 0.1.0 catalogue schema 1 |
 | Cryptographic | consumed: cryptographic profiles, authenticated encryption, content digests | Algorithms: Cryptographic; keys: installation | Required | Affected operations refused | Open: its contract 1 is a target without implementation; the key facility and authority inputs Authentication's composition would pass are not yet fixed. |
 | Mailer | consumed through the host's `mail` port (§3.6) | Delivery: Mailer; challenge state: Authentication | Conditional | Intents retried | Open: its contract 1 candidate is synthetic-only and differs in shape |
-| Attendance (guest source) | consumed: `participation-eligibility` (§3.8) | Eligibility: Attendance | Optional | Guest mode off | Open: no published contract |
+| Attendance (guest source) | consumed: `participation-eligibility` (§3.8) | Eligibility: Attendance | Optional | Guest mode off without compatible configured source | Published target 1; operational acceptance outstanding |
 | Integrations, external providers | consumed: provider connection and operation evidence | External accounts: providers | Optional | Provider disabled | Open: no published contract; providers are configured directly (§2.1) |
 | Privacy, Legal Compliance, Profile | consumed: legal-hold restriction | Holds: their owner | Optional | Hold-relevant disposal refused | Open: the design names Privacy and Legal Compliance; Identity's published design places holds on people with Profile |
 | Scheduler | runs `tasks` (§4.18) | Task handlers: Authentication | Optional | Maintenance waits | Uses the ADR-0012 shape |
