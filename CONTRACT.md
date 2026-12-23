@@ -132,7 +132,7 @@ The policy is validated as a whole at composition and at every activation. Unkno
 | `challenge.lifetimeSeconds` | `{ mfa: 300, passkey: 300, recovery: 900, emailVerification: 86 400, guest: 900 }` | each 60 – its default; never extended after issue |
 | `challenge.maxAttempts` | 5 | 1–5 |
 | `rememberedDevice.days` | 0 (off) | 0–30; opt-in risk signal, never an independent factor (§4.15.1) |
-| `guest.maxLifetimeSeconds` | 3 600 | 60–86 400; never beyond the eligibility's expiry. Guest mode is off until a guest source is supplied |
+| `guest.maxLifetimeSeconds` | 3 600 | 60–86 400; never beyond the eligibility's expiry. Guest mode is off until a guest source is named |
 | `serviceCredentials.credentialDays` / `tokenMinutes` | 90 / 15 | 1–365 / 5–60; above the default needs a risk treatment |
 | `serviceCredentials.rotationOverlapMinutes` | 0 | 0–60; never after compromise |
 | `breakGlass.enrolmentTokenMinutes` | 60 | 5–60 |
@@ -173,7 +173,7 @@ interface AuthenticationCompositionOptions {
   access?: AuthenticationAccessPort                     // absent: protected management is refused
   legalHolds?: AuthenticationLegalHoldPort              // absent: hold-relevant disposal is refused
   policy?: AuthenticationPolicySnapshot                 // absent: the defaults of §2.2
-  guestSources?: Record<string, AuthenticationGuestSourcePort> // absent: guest mode off
+  guestSources?: readonly string[]                      // trusted source names; absent: guest mode off
   diagnostics?: AuthenticationDiagnosticsPort           // absent: diagnostics go to the Nitro logger
 }
 
@@ -196,7 +196,7 @@ Start-up validates every supplied port's shape (`TypeError` on a malformed one) 
 | `access` | `decide(caller, action, resource) → Promise<{ allowed: boolean, reason: string }>` (§3.7) | No | Every operation marked **H** in §4, except service credential operations, answers `forbidden` |
 | `legalHolds` | `restriction({ subject, recordClass }) → Promise<{ held: boolean, holdRef: string \| null, observedAt: string }>` | No | Retention keeps every hold-relevant record (recovery facts, security events) |
 | `policy` | §2.3 | No | Defaults |
-| `guestSources` | §3.8, keyed by source name (for example `attendance`) | No | Guest operations answer `unavailable`; no guest grant is accepted |
+| `guestSources` | Names of the trusted sources that may supply eligibility (§3.8), for example `['attendance']` | No | Guest operations answer `unavailable`; no guest grant is accepted |
 | `diagnostics` | `{ record(diagnostic: AuthenticationDiagnostic): void }` | No | Nitro logger |
 | Events | Not a port: the host drains the outbox with `relay()` (§4.17) | — | Events wait in the outbox |
 | Scheduled work | Not a port: the host runs `tasks` with its one scheduler (§4.18) | — | Expiry and revocation stay enforced; retention and reconciliation wait |
@@ -320,15 +320,15 @@ Authentication passes its own, already verified assertion; the decision must not
 
 Authorisation publishes `authorise({ subject, permission, resource })` rather than `decide`. The host's adapter (normally the IAM composition's) takes `subject` from `caller.principal` (`principalId`, `kind`, `authenticatedAt`, `assurance`), passes `action` as `permission`, and describes the resource with a `type` equal to the permission's resource part and an `owningGroupId`: the platform group for installation-wide subjects.
 
-### 3.8 Guest source port
+### 3.8 Guest sources
+
+A guest source owns invitation and participation facts. It supplies eligibility with its request for a challenge and withdraws it (§4.10); Authentication never calls the source (ADR-0023).
 
 ```ts
-interface AuthenticationGuestSourcePort {
-  eligibility(input: { eligibilityRef: string }): Promise<AuthenticationGuestEligibility | null> // strong read, no guest session
-}
 interface AuthenticationGuestEligibility {
   eligibilityRef: string
   sourceRevision: string
+  sourceSequence: number                   // positive integer; increases with every change
   installationId: string
   tenantId: string
   owningGroupId: string
@@ -336,11 +336,19 @@ interface AuthenticationGuestEligibility {
   resourceRef: string
   permittedOperations: readonly string[]   // at most 20 source-defined references
   expiresAt: string
-  state: 'eligible' | 'withdrawn' | 'expired'
 }
 ```
 
-Read at issue, at redemption and on every protected guest resolution. `null`, `withdrawn`, `expired`, a changed `sourceRevision` scope, a throw or a timeout ends the guest session and refuses use. Attendance now publishes a target guest-source contract with this shape (§11). It is not evidence of implemented interoperability. Other domain sources may register only an independently authorised compatible eligibility port, with the exact source-owned resource, permitted operation references, purpose, expiry and withdrawal. An Attendance claim is not a Booking grant. A Booking session is eligible only when the registered source can independently prove Booking-specific authority; no inference from a contact address, unnamed party, reservation intent or another resource. Authentication neither derives eligibility nor grants domain permissions.
+A guest source must:
+
+- act only as the workload of a name listed in `guestSources`;
+- **check its own current eligibility on every guest operation**, and never treat a guest session as sufficient authority by itself;
+- accept guest permission only on its own operations;
+- record a withdrawal in the same commit as its own change and repeat `revokeGuestGrant` until it returns a receipt.
+
+A source that omits the current-eligibility check is not acceptable for guest mode.
+
+A Booking session is eligible only where the registered source independently establishes Booking-specific authority for the exact source-owned resource, permitted operation references, purpose, installation, tenant, group and expiry. An Attendance claim is not a Booking grant. Never infer eligibility from a contact address, unnamed party, reservation intent or another resource. Authentication neither derives domain eligibility nor grants domain permissions. Under ADR-0023 the source supplies sequenced eligibility and withdrawals, checks current eligibility on every protected operation and never requires Authentication to call back into it. Existing guest-source contracts based on the earlier read-back shape require reconciliation; no interoperability is claimed.
 
 ## 4. Client and server functions
 
@@ -404,7 +412,7 @@ interface AuthenticationRequirement {
 }
 ```
 
-Resolution happens once per request and is never cached across requests. It reads the session, assurance, revocation epoch, Identity standing (or guest eligibility) and effective policy. A bearer token is judged alone, never together with a cookie.
+Resolution happens once per request and is never cached across requests. It reads the session, assurance, revocation epoch, Identity standing (or the guest grant) and effective policy. A bearer token is judged alone, never together with a cookie.
 
 ### 4.3 Registration, sign-in and recovery (`sign-in-challenges`, `credential-recovery`)
 
@@ -507,12 +515,17 @@ At most two active credentials per service identity. Secrets and tokens are stor
 
 | Operation | HTTP | Class | Input → output |
 |---|---|---|---|
-| `issueGuestChallenge` | none | T (guest source's trusted workload) | `{ source, eligibilityRef, deliveryTarget }` → receipt; mails a one-time proof |
+| `issueGuestChallenge` | none | T (guest source's trusted workload) | `{ source, eligibility: AuthenticationGuestEligibility, deliveryTarget }` → receipt; stores the grant and mails a one-time proof |
 | `redeemGuestChallenge` | `POST /guest/redeem` | C | `{ token }` → `{ principal }` of kind `guest` |
-| `revokeGuestGrant` | none | T | `{ source, eligibilityRef, reason }` → receipt |
+| `revokeGuestGrant` | none | T | `{ source, eligibilityRef, sourceSequence, reason }` → receipt |
 | `linkGuestAccount` | none | T, with fresh proof of both claims | `{ guestId, principalId, sourceApprovalRef }` → receipt; revokes the guest grant |
 
-A guest session proves possession of the challenge only: never a person, an Identity principal or a permission. It cannot sign in generally, recover, select a tenant or obtain service access. Its expiry never exceeds the eligibility's.
+A guest session proves possession of the challenge only: never a person, an Identity principal or a permission. It cannot sign in generally, recover, select a tenant or obtain service access. Its expiry never exceeds the eligibility's or `guest.maxLifetimeSeconds`.
+
+- Redemption and every guest resolution are judged against the stored grant. A grant that is revoked, expired or superseded ends the session and refuses use.
+- A grant is identified by source and `eligibilityRef`. A higher `sourceSequence` supersedes it and ends sessions from the earlier one. The same sequence with the same facts is a repeat; with different facts, or a lower sequence, it fails with `conflict`.
+- `revokeGuestGrant` blocks use at once and records its sequence, even for a reference not yet seen. A later supply with that sequence or a lower one fails with `conflict`, so a delayed request cannot restore access. The record is kept until the grant's expiry and for at least 86 400 seconds.
+- An `installationId` other than this installation's, or an expiry in the past, is refused.
 
 ### 4.11 Emergency access (`emergency-authentication`, ADR-0007)
 
@@ -851,7 +864,7 @@ Any screen, the layer's or the host's, must:
 | Sign-out or selective revocation | Ends the selected session and its remembered-device trust; idempotent |
 | Password change, identifier change, authenticator removal, provider unlink | Ends sessions relying on the replaced proof; the current session is rotated if still permitted. The last usable permitted method cannot be removed |
 | Recovery, suspected compromise, emergency rotation | Ends all the principal's sessions and remembered trust and revokes affected authenticators; fresh enrolment and proof required |
-| Identity pause, suspension, closure request or closure; service identity deleted; guest eligibility withdrawn | Ends general sessions and tokens; only the standing-specific routes remain; a new sign-in is needed after restoration |
+| Identity pause, suspension, closure request or closure; service identity deleted; guest grant revoked by its source | Ends general sessions and tokens; only the standing-specific routes remain; a new sign-in is needed after restoration |
 | Policy strengthened, credential expired, provider trust withdrawn | Reassessed at next use: refused, restricted to enrolment or step-up, or revoked; never extended |
 | Service credential revoked or expired | Its tokens end immediately |
 
@@ -870,7 +883,7 @@ Local sign-out never waits for a provider; remote logout is reported separately 
 
 | Condition | Behaviour |
 |---|---|
-| External call (Identity, access, mail, provider, guest source, compromised-password check) | 5-second timeout; affected operation fails closed |
+| External call (Identity, access, mail, provider, compromised-password check) | 5-second timeout; affected operation fails closed |
 | Whole operation | 10 seconds, excluding human interaction |
 | Password hashing | Bounded queue of 100; overload answers 503 `unavailable` with `retryAfterSeconds` before expensive work; hash cost is never lowered |
 | Database unavailable | `unavailable`; nothing is admitted |
@@ -912,7 +925,7 @@ Provider contracts were reconciled at the revisions recorded in [RESOURCES.md](R
 | Error Normalisation | consumed: `normaliseError` (§4.16) | Source catalogue: Authentication | Required | Generic safe error | Agreed with Error Normalisation 0.1.0 catalogue schema 1 |
 | Cryptographic | consumed: cryptographic profiles, authenticated encryption, content digests | Algorithms: Cryptographic; keys: installation | Required | Affected operations refused | Open: its contract 1 is a target without implementation; the key facility and authority inputs Authentication's composition would pass are not yet fixed. |
 | Mailer | consumed through the host's `mail` port (§3.6) | Delivery: Mailer; challenge state: Authentication | Conditional | Intents retried | Open: its contract 1 candidate is synthetic-only and differs in shape |
-| Attendance (guest source) | consumed: `participation-eligibility` (§3.8) | Eligibility: Attendance | Optional | Guest mode off without compatible configured source | Published target 1; operational acceptance outstanding |
+| Attendance (guest source) | provided: guest operations (§4.10), called by the source | Eligibility: Attendance; grant and session: Authentication | Optional | Guest mode off | Agreed in design (ADR-0023); neither side implemented. Open: how Attendance's recipient reference becomes a `deliveryTarget` |
 | Integrations, external providers | consumed: provider connection and operation evidence | External accounts: providers | Optional | Provider disabled | Open: no published contract; providers are configured directly (§2.1) |
 | Privacy, Legal Compliance, Profile | consumed: legal-hold restriction | Holds: their owner | Optional | Hold-relevant disposal refused | Open: the design names Privacy and Legal Compliance; Identity's published design places holds on people with Profile |
 | Scheduler | runs `tasks` (§4.18) | Task handlers: Authentication | Optional | Maintenance waits | Uses the ADR-0012 shape |

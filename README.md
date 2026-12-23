@@ -33,7 +33,7 @@ Route middleware improves the experience; the server check is the security bound
 ## Dependencies
 
 - **Required:** a PostgreSQL database supplied by the host, Identity's provisioning and sign-in status operations, and trusted time. Mail delivery is required while email verification or password reset is enabled.
-- **Optional:** Authorisation (for administrative functions), Configuration, a legal-hold source, external identity providers, a guest-eligibility source and Theme Manager (for the default pages).
+- **Optional:** Authorisation (for administrative functions), Configuration, a legal-hold source, external identity providers, a trusted guest source and Theme Manager (for the default pages).
 
 Infrastructure needs are declared in [infrastructure-requirements.json](infrastructure-requirements.json); the development toolchain in [toolchain.json](toolchain.json); the implemented manifest in [capability.json](capability.json).
 
