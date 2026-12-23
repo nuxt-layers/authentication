@@ -35,7 +35,6 @@ External documents are named by their entry in [RESOURCES.md](RESOURCES.md).
   - Mailer: a delivery interface for real mail that the `mail` port can be adapted to.
   - Attendance, Integrations and IAM Integration: publish or reconcile the guest delivery target, provider connection and reservation-order interfaces.
   - Privacy, Legal Compliance and Profile: decide which provides holds on people.
-- Architecture follow-up: the conceptual design writes Authentication's permission names with a dot before the action, but Authorisation's required syntax is `resource:action`.
 - A manual screen-reader audit of the default pages.
 
 ## Testing by phase
