@@ -40,7 +40,7 @@
     "test:e2e": "pnpm build:playground && playwright test"
   },
   "dependencies": {
-    "@better-auth/passkey": "^1.7.12",
+    "@better-auth/passkey": "^1.7.30",
     "@nuxt/kit": "^4.7.1",
     "@simplewebauthn/browser": "^14.0.0",
     "@simplewebauthn/server": "^14.0.3",
