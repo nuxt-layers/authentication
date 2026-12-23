@@ -4,6 +4,14 @@ All notable changes to `@nuxt-layers/authentication`, newest first. Release vers
 
 ## Unreleased
 
+### 2026-12-23: target contract reconciled with published provider contracts (not yet implemented)
+
+- `CONTRACT.md` is a target contract, `2.0.0-target`. One opening status table now holds what version 1 differs in or lacks, in place of the per-item markers, and sections follow the required order. Section numbers changed.
+- Target port shapes now match published provider contracts: Identity's provisioning interface (`reserve`, `confirm`, `signInStatus`) and service identity operations replace the shapes proposed earlier, so a host passes them without an adapter. Operation names, endpoints and error codes are unchanged.
+- Target permission names use the `resource:action` form Authorisation requires, for example `authentication.policy:read`. None of them was implemented.
+- Added the target `AUTHENTICATION_PERMISSIONS` and `AUTHENTICATION_ERROR_CATALOGUE` exports, a `deliveryId` for mail retries and the mapping of time-quality evidence onto the clock port.
+- `AGENTS.md` requires a test specification before version 2 is implemented. `README.md`, `RESOURCES.md` and `PLAN.md` updated to match. Nothing in the implementation changed.
+
 ### 2026-12-16: contract version 2 established (not yet implemented)
 
 - `CONTRACT.md` now specifies contract version 2, the approved target, and marks every item Implemented, Changes or Planned. The implementation still provides version 1; nothing marked Changes or Planned is available yet.

@@ -20,19 +20,19 @@ Authentication is tenant-agnostic and secure by default: **multi-factor authenti
 
 ## Getting started
 
-[CONTRACT.md](CONTRACT.md) is the complete public contract: installation, settings, what the host supplies, every function, endpoint, type, error, event and screen, and how to build a conforming test double. Each item is marked **Implemented**, **Changes** or **Planned**, so you can see exactly what works on `master` today.
+[CONTRACT.md](CONTRACT.md) is the complete public contract: installation, settings, what the host supplies, every function, endpoint, type, error, event and screen, and how to build a conforming test double. It opens with a status table showing exactly what works on `master` today and what does not yet.
 
 In outline, a host:
 
 1. adds the package from this repository's `master` and extends the layer in `nuxt.config.ts`;
-2. supplies a PostgreSQL pool, mail delivery and, through the IAM suite, Identity, from one server plugin;
+2. supplies a PostgreSQL pool, mail delivery, Identity and trusted time from the server;
 3. protects its own server routes with `requireAuthenticatedPrincipal(event)` and passes the result to Authorisation.
 
 Route middleware improves the experience; the server check is the security boundary.
 
 ## Dependencies
 
-- **Required:** a PostgreSQL database supplied by the host, Identity's standing and principal-lifecycle operations, and trusted time. Mail delivery is required while email verification or password reset is enabled.
+- **Required:** a PostgreSQL database supplied by the host, Identity's provisioning and sign-in status operations, and trusted time. Mail delivery is required while email verification or password reset is enabled.
 - **Optional:** Authorisation (for administrative functions), Configuration, a legal-hold source, external identity providers, a guest-eligibility source and Theme Manager (for the default pages).
 
 Infrastructure needs are declared in [infrastructure-requirements.json](infrastructure-requirements.json); the development toolchain in [toolchain.json](toolchain.json); the implemented manifest in [capability.json](capability.json).
@@ -41,7 +41,7 @@ Infrastructure needs are declared in [infrastructure-requirements.json](infrastr
 
 | Document | Purpose |
 |---|---|
-| [CONTRACT.md](CONTRACT.md) | Public contract and implementation status |
+| [CONTRACT.md](CONTRACT.md) | Public contract and its status |
 | [PLAN.md](PLAN.md) | Remaining implementation work |
 | [CHANGELOG.md](CHANGELOG.md) | Major changes |
 | [STORAGE-REGISTER.md](STORAGE-REGISTER.md) | Everything the layer stores |
