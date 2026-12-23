@@ -348,6 +348,8 @@ A guest source must:
 
 A source that omits the current-eligibility check is not acceptable for guest mode.
 
+A Booking session is eligible only where the registered source independently establishes Booking-specific authority for the exact source-owned resource, permitted operation references, purpose, installation, tenant, group and expiry. An Attendance claim is not a Booking grant. Never infer eligibility from a contact address, unnamed party, reservation intent or another resource. Authentication neither derives domain eligibility nor grants domain permissions. Under ADR-0023 the source supplies sequenced eligibility and withdrawals, checks current eligibility on every protected operation and never requires Authentication to call back into it. Existing guest-source contracts based on the earlier read-back shape require reconciliation; no interoperability is claimed.
+
 ## 4. Client and server functions
 
 ### 4.1 Calling conventions
