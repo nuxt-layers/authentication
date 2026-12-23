@@ -755,7 +755,7 @@ Each run processes 100 records by default (at most 1 000), holds a lease of at m
 
 ## 5. Permissions
 
-Authentication declares these permissions as `AUTHENTICATION_PERMISSIONS` (`{ name, description, risk, effect }`, exported from `./contracts`; reading permissions are `view`, the rest `change`), ready for Authorisation's catalogue, and asks `access.decide` about them. Names use Authorisation's published `resource:action` form; the conceptual design writes the same five with a dot before the action. Self-service needs none: it is bound to the caller's own session or challenge.
+Authentication declares these permissions as `AUTHENTICATION_PERMISSIONS` (`{ name, description, risk, effect }`, exported from `./contracts`; reading permissions are `view`, the rest `change`), ready for Authorisation's catalogue, and asks `access.decide` about them. Names use Authorisation's published `resource:action` form. Self-service needs none: it is bound to the caller's own session or challenge.
 
 | Permission | Risk | Effect |
 |---|---|---|
