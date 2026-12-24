@@ -4,6 +4,10 @@ All notable changes to `@nuxt-layers/authentication`, newest first. Release vers
 
 ## Unreleased
 
+### 2026-12-24: step-up component interface (not yet implemented)
+
+- The target contract states the property and events of `AuthenticationReauthenticate`.
+
 ### 2026-12-23: guest eligibility is supplied by its source (not yet implemented)
 
 - Following ADR-0023, the target contract drops the guest source port. A trusted source supplies eligibility with `issueGuestChallenge` and withdraws it with `revokeGuestGrant`, which now carry a sequence. `guestSources` is a list of trusted source names.
