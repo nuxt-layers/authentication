@@ -792,6 +792,8 @@ Optional. Configure them in `nuxt.config.ts`, or switch them off with `presentat
 
 **Components:** `AuthenticationSignInForm`, `AuthenticationSignUpForm`, `AuthenticationForgotPasswordForm`, `AuthenticationResetPasswordForm`, `AuthenticationMfaPanel`, `AuthenticationTotpEnrolment`, `AuthenticationBackupCodes`, `AuthenticationReauthenticate`, `AuthenticationSecuritySettings`, `AuthenticationBreakGlassEnrolment`, `AuthenticationProviderButtons`, `AuthenticationField`, `AuthenticationAlert`. None renders page chrome.
 
+**`AuthenticationReauthenticate`** is embeddable. Its optional property `requirement: AuthenticationRequirement` (§4) states the proof needed; without it, recent proof at the policy's required level. It emits `completed`, without payload, only after the rotated session satisfies the requirement, and `cancelled` when the person abandons it. It performs no other navigation and keeps no draft of the calling action.
+
 **Styling:** only the `SemanticPresentationTheme` vocabulary, provided by Theme Manager. Without it the pages work unstyled; with it, add the sources after Theme Manager's:
 
 ```css
