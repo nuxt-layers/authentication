@@ -968,3 +968,9 @@ The implementation conforms when independent verification shows, against real Po
 6. design targets in §9.4 are measured on the reference host.
 
 A part of version 2 is accepted only when implemented and verified as stated here.
+
+## Recruitment guest source binding (target compatibility 2)
+
+Register `recruitment` as an explicit guest source, not a generic permission to issue challenges. Use the existing trusted-source `issueGuestChallenge` with `AuthenticationGuestEligibility` (§3.8) mapping Recruitment revision to sourceRevision, ownerGroupId to owningGroupId and sourceSequence unchanged. Purpose, resourceRef, installation, tenant, group, expiry and permittedOperations (maximum 20) bind the exact source-owned eligibility. For this source deliveryTarget is a qualified email address represented by `{ channel: 'email'; address: string }`; source validates the address and approves the specific one-time delivery purpose, Authentication sends through its existing mail port, never as arbitrary mail relay. No raw token returned to Recruitment. A telephone-only applicant uses signed-in or assisted intake instead; no SMS capability inferred. An eligible signed-in applicant does not need a guest grant.
+
+Source workload authentication, current eligibility on every guest operation, sequenced withdrawal and receipt reconciliation, exact resource and operation checks, verified grant/account link and revocation all remain as defined in §§3.8 and 4.10. Do not infer authority from email possession, use guest to grant staff rights, or treat challenge receipt as authentication. Preserve all existing guest source delivery contracts and v1 compatibility; this is an additive v2 target source binding, no callback or runtime dependency on Recruitment.
